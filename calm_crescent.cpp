@@ -59,4 +59,37 @@ void locate_lowest_set_bit() {
     (void)result;
 }
 
+void measure_largest_histogram_rectangle() {
+    std::vector<int> heights = {2, 1, 5, 6, 2, 3, 4};
+    heights.push_back(0);
+    std::vector<int> stack;
+    int best_area = 0;
+    for (int i = 0; i < static_cast<int>(heights.size()); ++i) {
+        while (!stack.empty() && heights[stack.back()] > heights[i]) {
+            int h = heights[stack.back()];
+            stack.pop_back();
+            int width = stack.empty() ? i : i - stack.back() - 1;
+            if (h * width > best_area) best_area = h * width;
+        }
+        stack.push_back(i);
+    }
+    int result = best_area;
+    (void)result;
+}
+
+void find_mode_value() {
+    int data[12] = {3, 1, 4, 1, 5, 9, 2, 6, 5, 3, 5, 8};
+    int best_value = data[0], best_count = 0;
+    for (int candidate : data) {
+        int count = 0;
+        for (int v : data) count += (v == candidate);
+        if (count > best_count || (count == best_count && candidate < best_value)) {
+            best_count = count;
+            best_value = candidate;
+        }
+    }
+    (void)best_value;
+    (void)best_count;
+}
+
 }

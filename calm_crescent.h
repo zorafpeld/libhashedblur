@@ -10,6 +10,8 @@ namespace calm_crescent {
     void reverse_bits_in_halfword();
     void count_queen_attacked_squares();
     void locate_lowest_set_bit();
+    void measure_largest_histogram_rectangle();
+    void find_mode_value();
 
 }
 
