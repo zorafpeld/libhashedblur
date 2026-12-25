@@ -10,6 +10,8 @@ int main() {
     calm_crescent::count_queen_attacked_squares();
     calm_crescent::locate_lowest_set_bit();
     calm_crescent::find_mode_value();
+    calm_crescent::run_length_encode_text();
+    calm_crescent::measure_largest_histogram_rectangle();
     vivid_kite();
     brisk_marble();
     subtle_maple();
