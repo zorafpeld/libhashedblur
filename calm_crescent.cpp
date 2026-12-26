@@ -58,22 +58,6 @@ void find_mode_value() {
     (void)best_count;
 }
 
-void run_length_encode_text() {
-    std::string input = "aaabbcdddddeff";
-    std::string encoded;
-    std::size_t i = 0;
-    while (i < input.size()) {
-        std::size_t j = i;
-        while (j < input.size() && input[j] == input[i]) ++j;
-        encoded.push_back(input[i]);
-        encoded += std::to_string(j - i);
-        i = j;
-    }
-    bool compressed = encoded.size() < input.size();
-    (void)compressed;
-    (void)encoded;
-}
-
 void measure_largest_histogram_rectangle() {
     std::vector<int> heights = {2, 1, 5, 6, 2, 3, 4};
     heights.push_back(0);
